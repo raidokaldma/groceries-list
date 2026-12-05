@@ -1,5 +1,5 @@
 import { collection, doc, increment, writeBatch } from 'firebase/firestore';
-import type { DepartmentId, Item } from '../shared/types';
+import type { DepartmentId, HistoryEntry, Item } from '../shared/types';
 import { db } from './firebase';
 import { historyDocumentId, toItemData, toNewItemData, type ItemFields } from './mapping';
 import { DEPARTMENT_ORDER_DOCUMENT, HISTORY, ITEMS, SETTINGS } from './collections';
@@ -43,6 +43,12 @@ export function createChangeSet() {
         ...(countAs === 'add' && { adds: increment(1) }),
         ...(countAs === 'purchase' && { purchases: increment(1) }),
       }, { merge: true });
+    },
+    deleteHistory(key: string) {
+      batch.delete(doc(db, HISTORY, historyDocumentId(key)));
+    },
+    restoreHistory(entry: HistoryEntry) {
+      batch.set(doc(db, HISTORY, historyDocumentId(entry.key)), entry);
     },
     setDepartmentOrder(order: DepartmentId[]) {
       batch.set(doc(db, SETTINGS, DEPARTMENT_ORDER_DOCUMENT), { order });

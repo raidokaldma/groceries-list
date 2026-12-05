@@ -3,5 +3,5 @@ import { showToast } from '../toast/toastState.svelte';
 
 export function deleteWithUndo(id: string): void {
   const deleted = deleteItem(id);
-  if (deleted) showToast(`${deleted.name} kustutatud`, () => restoreItem(deleted));
+  if (deleted) showToast(`${deleted.item.name} kustutatud`, () => restoreItem(deleted));
 }
