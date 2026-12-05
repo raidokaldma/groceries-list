@@ -3,8 +3,9 @@
   import { formatQuantity } from '../../shared/quantity';
   import { suggest, type Suggestion } from '../../shared/suggestions';
   import { activeItemsInOrder, list } from '../../state/groceryList.svelte';
-  import { addItem } from '../../state/adding';
+  import { addItems } from '../../state/adding';
   import { revealWhenRendered } from '../shared/reveal';
+  import { showToast } from '../toast/toastState.svelte';
   import { exposeHeight } from '../shared/viewport';
 
   let query = $state('');
@@ -27,9 +28,10 @@
   });
 
   function add(picked?: Suggestion) {
-    const id = addItem(query, picked);
-    if (!id) return;
-    revealWhenRendered(id);
+    const ids = addItems(query, picked);
+    if (!ids.length) return;
+    revealWhenRendered(ids[0]);
+    if (ids.length > 1) showToast(`${ids.length} toodet lisatud`);
     query = '';
   }
 
