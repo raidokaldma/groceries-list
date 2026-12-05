@@ -122,7 +122,9 @@
 .row {
   touch-action: pan-y;
 }
+/* Positioned so it still clips the row once Svelte makes the leaving row absolute for its exit animation. */
 .card:has(> .row.swiping) {
+  position: relative;
   overflow: hidden;
 }
 .row.swiping {
